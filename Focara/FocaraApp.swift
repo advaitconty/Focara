@@ -13,7 +13,7 @@ struct FocaraApp: App {
     var body: some Scene {
         WindowGroup {
             WelcomeView()
-                .font(.app(.body))   // default font for all text; see Font+App.swift
+                .font(.app(.body))
         }
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1080, height: 720)

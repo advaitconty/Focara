@@ -209,17 +209,6 @@ struct WelcomeView: View {
     }
 }
 
-private extension View {
-    func pageCard() -> some View {
-        self
-            .padding(30)
-            .glassEffect(.regular, in: .rect(cornerRadius: 24))
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .transition(.asymmetric(insertion: .move(edge: .trailing),
-                                    removal: .move(edge: .leading)))
-    }
-}
-
 #Preview {
     WelcomeView(userData: .constant(UserData()), finishedSetup: .constant(false))
         .font(.app(.body))

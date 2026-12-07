@@ -6,15 +6,16 @@
 //
 
 import SwiftUI
+import SwiftData
 
-// Bundled fonts (Focara/Fonts) load via ATSApplicationFontsPath in Info.plist
 @main
 struct FocaraApp: App {
     var body: some Scene {
         WindowGroup {
-            WelcomeView()
+            ContentView()
                 .font(.app(.body))
         }
+        .modelContainer(for: UserData.self)
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1080, height: 720)
     }

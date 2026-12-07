@@ -20,6 +20,13 @@ struct FontOption: Codable, Identifiable {
     var description: String
 }
 
+struct PomodoroOption: Codable, Identifiable {
+    var id: UUID = UUID()
+    var style: PomodoroStyle
+    var name: String
+    var description: String
+}
+
 /// Settings
 /// Modify only when update to fonts and backgrounds
 /// are done
@@ -44,7 +51,7 @@ let backgrounds: [BackgroundOption] = [
     BackgroundOption(backgroundName: "Silent Pines", description: "Mist drifting through a deep green forest"),
 ]
 
-/// Clock faces. Fonts live in Focara/Fonts and are registered in FocaraApp.init
+/// Clock faces. Fonts live in Focara/Fonts and load via ATSApplicationFontsPath in Info.plist
 let clockFonts: [FontOption] = [
     FontOption(fontName: "DSEG7 Classic", description: "Seven-segment LCD"),
     FontOption(fontName: "Bebas Neue", description: "Tall, condensed poster digits"),
@@ -56,4 +63,14 @@ let clockFonts: [FontOption] = [
     FontOption(fontName: "Big Shoulders Display", description: "Industrial condensed"),
     FontOption(fontName: "Chakra Petch", description: "Angular and technical"),
     FontOption(fontName: "Playfair Display", description: "Elegant high-contrast serif"),
+]
+
+/// Timer modes. Lengths are stored per mode in UserData
+let pomodoroModes: [PomodoroOption] = [
+    PomodoroOption(style: .pomodoro, name: "Pomodoro", description: "25 minutes of work, 5 minute breaks, a long break every 4 rounds"),
+    PomodoroOption(style: .fiftytwo17, name: "52/17", description: "52 minutes of work, 17 minutes of rest, for long study days"),
+    PomodoroOption(style: .ultradian, name: "Ultradian", description: "90-minute deep work blocks that follow your natural energy cycle"),
+    PomodoroOption(style: .animedoro, name: "Animedoro", description: "Work for 40 minutes, then unwind with an episode"),
+    PomodoroOption(style: .flowtime, name: "Flowtime", description: "Work until your focus fades, then rest for a fifth of that time"),
+    PomodoroOption(style: .countdown, name: "Countdown", description: "A single timer for one stretch of focus, no breaks"),
 ]
